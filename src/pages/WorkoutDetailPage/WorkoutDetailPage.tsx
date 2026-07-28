@@ -1,4 +1,4 @@
-import { Button, List, Section, Cell, Placeholder } from '@telegram-apps/telegram-ui';
+import { Button, List, Section, Cell } from '@telegram-apps/telegram-ui';
 import type { FC, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Workout, Set } from '@/types/workout';
@@ -42,7 +42,7 @@ export const WorkoutDetailPage: FC = () => {
 
   if (loading) {
     return (
-      <Page back={false}>
+      <Page back={true}>
         <Section>Загрузка...</Section>
       </Page>
     );
@@ -50,7 +50,7 @@ export const WorkoutDetailPage: FC = () => {
 
   if (error || !workout) {
     return (
-      <Page back={false}>
+      <Page back={true}>
         <Section>{error || 'Тренировка не найдена'}</Section>
       </Page>
     );
@@ -62,7 +62,7 @@ export const WorkoutDetailPage: FC = () => {
   }, 0);
 
   return (
-    <Page back={false}>
+    <Page back={true}>
       <List>
         <Section header="Информация">
           <Cell subtitle="Дата тренировки">{formatDate(workout.date)}</Cell>

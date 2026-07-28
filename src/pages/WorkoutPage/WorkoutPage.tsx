@@ -103,7 +103,7 @@ export const WorkoutPage: FC = () => {
 
   if (loading) {
     return (
-      <Page back={false}>
+      <Page back={true}>
         <Section>Загрузка...</Section>
       </Page>
     );
@@ -111,14 +111,14 @@ export const WorkoutPage: FC = () => {
 
   if (error) {
     return (
-      <Page back={false}>
+      <Page back={true}>
         <Section>{error}</Section>
       </Page>
     );
   }
 
   return (
-    <Page back={false}>
+    <Page back={true}>
       <List>
         <Section header={isEdit ? 'Редактирование тренировки' : 'Новая тренировка'}>
           <label className="WorkoutForm__field">

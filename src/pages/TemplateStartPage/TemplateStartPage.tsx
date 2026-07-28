@@ -84,7 +84,7 @@ export const TemplateStartPage: FC = () => {
   const exercises = getExercises();
 
   return (
-    <Page back={false}>
+    <Page back={true}>
       <List>
         <Section header={template.name}>
           <Cell subtitle="Начните тренировку по этому шаблону">

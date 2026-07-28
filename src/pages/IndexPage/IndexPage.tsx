@@ -1,4 +1,4 @@
-import { Section, Cell, List, Button } from '@telegram-apps/telegram-ui';
+import { Section, Cell, List } from '@telegram-apps/telegram-ui';
 import type { FC } from 'react';
 import { Link } from '@/components/Link/Link.tsx';
 import { Page } from '@/components/Page.tsx';
@@ -8,7 +8,6 @@ import { WorkoutCard } from '@/components/workout/WorkoutCard.tsx';
 import { StatsCard } from '@/components/workout/StatsCard.tsx';
 import { EmptyState } from '@/components/workout/EmptyState.tsx';
 import {
-  getStartOfWeek,
   isThisWeek,
   formatDuration,
   getTotalDuration,

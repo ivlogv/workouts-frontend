@@ -1,4 +1,4 @@
-import { Input, List, Section, Cell, Button } from '@telegram-apps/telegram-ui';
+import { Input, Section, Cell, Button } from '@telegram-apps/telegram-ui';
 import type { FC } from 'react';
 import type { TemplateExercise } from '@/types/workout';
 import './TemplateSetEditor.css';
