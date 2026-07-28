@@ -1,5 +1,5 @@
 import { Button, List, Section, Cell } from '@telegram-apps/telegram-ui';
-import type { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Workout, Set } from '@/types/workout';
 import { getWorkout, deleteWorkout } from '@/services/workoutService';
@@ -108,7 +108,7 @@ export const WorkoutDetailPage: FC = () => {
             </Button>
             <Button
               size="l"
-              mode="destructive"
+              mode="outline"
               onClick={handleDelete}
               disabled={deleting}
               loading={deleting}

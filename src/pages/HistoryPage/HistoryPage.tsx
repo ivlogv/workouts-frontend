@@ -1,4 +1,4 @@
-import { Button, Input, List, Section, Cell, Select, SelectOption } from '@telegram-apps/telegram-ui';
+import { Button, Input, List, Section } from '@telegram-apps/telegram-ui';
 import type { FC } from 'react';
 import { useMemo, useState } from 'react';
 import { Link } from '@/components/Link/Link.tsx';
@@ -15,6 +15,10 @@ const dateRangeOptions: SelectOption[] = [
   { value: 'week', text: 'Последняя неделя' },
   { value: 'month', text: 'Последний месяц' },
   { value: 'all', text: 'Все время' },
+];
+
+const muscleGroupOptions: SelectOption[] = [
+  { value: '', text: 'Все группы' },
 ];
 
 export const HistoryPage: FC = () => {
@@ -75,25 +79,39 @@ export const HistoryPage: FC = () => {
     <Page back={true}>
       <List>
         <Section header="Фильтры">
-          <Select
+          <select
             value={dateRange}
             onChange={(e) => setDateRange(e.target.value as DateRange)}
-            options={dateRangeOptions}
-          />
+            className="HistoryPage__select"
+          >
+            {dateRangeOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.text}
+              </option>
+            ))}
+          </select>
           <Input
             placeholder="Поиск по упражнению..."
             value={exerciseQuery}
             onChange={(e) => setExerciseQuery(e.target.value)}
             className="HistoryPage__search"
           />
-          <Select
+          <select
             value={muscleGroup}
             onChange={(e) => setMuscleGroup(e.target.value)}
-            options={[
-              { value: '', text: 'Все группы' },
-              ...muscleGroups.map((mg) => ({ value: mg, text: mg })),
-            ]}
-          />
+            className="HistoryPage__select"
+          >
+            {muscleGroupOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.text}
+              </option>
+            ))}
+            {muscleGroups.map((mg) => (
+              <option key={mg} value={mg}>
+                {mg}
+              </option>
+            ))}
+          </select>
           {hasFilters && (
             <Button
               size="s"

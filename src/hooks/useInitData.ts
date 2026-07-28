@@ -18,13 +18,14 @@ export function useInitData(): {
       ? params.tgWebAppThemeParams.text_color === '#ffffff'
       : false);
 
-    const initDataState = initData.state;
+    const initDataState = initData.state.current;
     if (initDataState?.user) {
+      const u = initDataState.user;
       setUser({
-        telegramId: String(initDataState.user.id),
-        firstName: initDataState.user.first_name ?? '',
-        lastName: initDataState.user.last_name ?? '',
-        username: initDataState.user.username,
+        telegramId: String(u.id),
+        firstName: u.first_name ?? '',
+        lastName: u.last_name ?? '',
+        username: u.username,
       });
     }
   }, []);

@@ -85,7 +85,7 @@ export const SetEditor: FC<SetEditorProps> = ({ sets, onChange }) => {
               Подход {index + 1}
             </Cell>
           ))}
-          <Cell clickable onClick={addSet} after="+">
+          <Cell onClick={addSet} after="+">
             Добавить подход
           </Cell>
         </Section>

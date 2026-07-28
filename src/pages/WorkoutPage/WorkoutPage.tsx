@@ -1,7 +1,7 @@
-import { Button, Input, List, Section, Cell, Textarea } from '@telegram-apps/telegram-ui';
-import type { FC, useEffect, useState } from 'react';
+import { Button, Input, List, Section, Textarea } from '@telegram-apps/telegram-ui';
+import { FC, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import type { Workout, WorkoutExercise, Set, Exercise } from '@/types/workout';
+import type { WorkoutExercise, Set, Exercise } from '@/types/workout';
 import { getWorkout, createWorkout, updateWorkout } from '@/services/workoutService';
 import { getExercises } from '@/services/exerciseService';
 import { ExerciseSelector } from '@/components/workout/ExerciseSelector.tsx';
@@ -44,7 +44,7 @@ export const WorkoutPage: FC = () => {
         setDuration(workout.duration);
         setNotes(workout.notes);
         setExercises(
-          workout.exercises.map((ex) => ({
+          workout.exercises.map((ex: WorkoutExercise) => ({
             ...ex,
             name: getExercises().find((e) => e.id === ex.exerciseId)?.name,
           })),

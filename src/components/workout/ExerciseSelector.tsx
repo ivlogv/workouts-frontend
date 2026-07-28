@@ -1,5 +1,5 @@
 import { Input, List, Section, Cell } from '@telegram-apps/telegram-ui';
-import type { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import type { Exercise } from '@/types/workout';
 import { searchExercises } from '@/services/exerciseService';
 import './ExerciseSelector.css';

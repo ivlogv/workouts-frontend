@@ -1,5 +1,7 @@
 import type { Workout, WorkoutTemplate } from './workout';
 
+export { Workout, WorkoutTemplate };
+
 export interface ApiError {
   message: string;
   status: number;

@@ -23,6 +23,7 @@ export interface Set {
 export interface WorkoutExercise {
   exerciseId: string;
   sets: Set[];
+  name?: string;
 }
 
 export interface Workout {

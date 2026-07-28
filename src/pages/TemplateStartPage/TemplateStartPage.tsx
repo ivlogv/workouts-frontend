@@ -1,10 +1,9 @@
-import { Button, List, Section, Cell, Placeholder } from '@telegram-apps/telegram-ui';
-import type { FC, useEffect, useState } from 'react';
+import { Button, List, Section, Cell } from '@telegram-apps/telegram-ui';
+import { FC, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { WorkoutTemplate, WorkoutExercise, Set } from '@/types/workout';
 import { getTemplate } from '@/services/templateService';
 import { createWorkout } from '@/services/workoutService';
-import { getExercises } from '@/services/exerciseService';
 import { Page } from '@/components/Page.tsx';
 
 function createSetFromTarget(reps: number, restTime: number): Set {
@@ -41,7 +40,6 @@ export const TemplateStartPage: FC = () => {
     setStarting(true);
     setError(null);
     try {
-      const exercises = getExercises();
       const workoutExercises: WorkoutExercise[] = template.exercises.map((te) => ({
         exerciseId: te.exerciseId,
         sets: Array.from({ length: te.sets }, () =>
