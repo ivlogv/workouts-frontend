@@ -14,7 +14,8 @@
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0 --fix",
     "preview": "vite preview",
-    "predeploy": "npm run build"
+    "predeploy": "npm run build",
+    "build:log": "npm run build 2>&1 | tee build.log.txt"
   },
   "dependencies": {
     "@telegram-apps/telegram-ui": "^2.1.9",

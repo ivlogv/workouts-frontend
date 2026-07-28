@@ -1,0 +1,79 @@
+
+> workouts-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+src/components/template/TemplateExerciseItem.tsx(1,18): error TS6133: 'List' is declared but its value is never read.
+src/components/template/TemplateSetEditor.tsx(1,17): error TS6133: 'List' is declared but its value is never read.
+src/components/workout/ExerciseItem.tsx(1,18): error TS6133: 'List' is declared but its value is never read.
+src/components/workout/ExerciseItem.tsx(3,37): error TS6196: 'Exercise' is declared but never used.
+src/components/workout/ExerciseSelector.tsx(16,29): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/components/workout/ExerciseSelector.tsx(17,33): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/components/workout/ExerciseSelector.tsx(19,3): error TS1361: 'useEffect' cannot be used as a value because it was imported using 'import type'.
+src/components/workout/SetEditor.tsx(88,17): error TS2322: Type '{ children: string; clickable: true; onClick: () => void; after: string; }' is not assignable to type 'IntrinsicAttributes & CellProps & RefAttributes<unknown>'.
+  Property 'clickable' does not exist on type 'IntrinsicAttributes & CellProps & RefAttributes<unknown>'.
+src/components/workout/WorkoutCard.tsx(1,10): error TS6133: 'Button' is declared but its value is never read.
+src/components/workout/WorkoutCard.tsx(1,24): error TS6133: 'List' is declared but its value is never read.
+src/components/workout/WorkoutCard.tsx(1,30): error TS6133: 'Section' is declared but its value is never read.
+src/components/workout/WorkoutCard.tsx(2,19): error TS6196: 'ReactNode' is declared but never used.
+src/hooks/useInitData.ts(22,24): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/hooks/useInitData.ts(24,42): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/hooks/useInitData.ts(25,34): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/hooks/useInitData.ts(26,33): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/hooks/useInitData.ts(27,33): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/init.ts(41,15): error TS2740: Type '{}' is missing the following properties from type 'ThemeParams': accentTextColor, bgColor, buttonColor, buttonTextColor, and 21 more.
+src/init.ts(43,13): error TS2740: Type 'Partial<Record<string, `#${string}`>>' is missing the following properties from type 'ThemeParams': accentTextColor, bgColor, buttonColor, buttonTextColor, and 21 more.
+src/init.ts(46,13): error TS2740: Type '{ accent_text_color?: `#${string}` | undefined; bg_color?: `#${string}` | undefined; button_color?: `#${string}` | undefined; button_text_color?: `#${string}` | undefined; bottom_bar_bg_color?: `#${string}` | undefined; ... 9 more ...; text_color?: `#${string}` | undefined; }' is missing the following properties from type 'ThemeParams': accentTextColor, bgColor, buttonColor, buttonTextColor, and 21 more.
+src/init.ts(48,47): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(eventType: "theme_changed", eventData: { theme_params: { [key: string]: `#${string}` | undefined; accent_text_color?: `#${string}` | undefined; bottom_bar_bg_color?: `#${string}` | undefined; bg_color?: `#${string}` | undefined; ... 10 more ...; text_color?: `#${string}` | undefined; }; }): void', gave the following error.
+    Type 'ThemeParams' is not assignable to type '{ [key: string]: `#${string}` | undefined; accent_text_color?: `#${string}` | undefined; bottom_bar_bg_color?: `#${string}` | undefined; bg_color?: `#${string}` | undefined; button_color?: `#${string}` | undefined; ... 9 more ...; text_color?: `#${string}` | undefined; }'.
+      Index signature for type 'string' is missing in type 'ThemeParams'.
+  Overload 2 of 3, '(eventType: "theme_changed", eventData: { theme_params: { [key: string]: `#${string}` | undefined; accent_text_color?: `#${string}` | undefined; bottom_bar_bg_color?: `#${string}` | undefined; bg_color?: `#${string}` | undefined; ... 10 more ...; text_color?: `#${string}` | undefined; }; }): void', gave the following error.
+    Type 'ThemeParams' is not assignable to type '{ [key: string]: `#${string}` | undefined; accent_text_color?: `#${string}` | undefined; bottom_bar_bg_color?: `#${string}` | undefined; bg_color?: `#${string}` | undefined; button_color?: `#${string}` | undefined; ... 9 more ...; text_color?: `#${string}` | undefined; }'.
+      Index signature for type 'string' is missing in type 'ThemeParams'.
+src/pages/HistoryPage/HistoryPage.tsx(1,40): error TS6133: 'Cell' is declared but its value is never read.
+src/pages/HistoryPage/HistoryPage.tsx(1,54): error TS2305: Module '"@telegram-apps/telegram-ui"' has no exported member 'SelectOption'.
+src/pages/HistoryPage/HistoryPage.tsx(21,21): error TS6133: 'loading' is declared but its value is never read.
+src/pages/HistoryPage/HistoryPage.tsx(81,13): error TS2322: Type '{ value: DateRange; onChange: (e: ChangeEvent<HTMLSelectElement>) => void; options: SelectOption[]; }' is not assignable to type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLInputElement>'.
+  Property 'options' does not exist on type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLInputElement>'.
+src/pages/HistoryPage/HistoryPage.tsx(92,13): error TS2322: Type '{ value: string; onChange: (e: ChangeEvent<HTMLSelectElement>) => void; options: { value: string; text: string; }[]; }' is not assignable to type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLInputElement>'.
+  Property 'options' does not exist on type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLInputElement>'.
+src/pages/IndexPage/IndexPage.tsx(1,31): error TS6133: 'Button' is declared but its value is never read.
+src/pages/IndexPage/IndexPage.tsx(11,3): error TS6133: 'getStartOfWeek' is declared but its value is never read.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(1,39): error TS6133: 'Placeholder' is declared but its value is never read.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(22,35): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(23,33): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(24,29): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(25,35): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(27,3): error TS1361: 'useEffect' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplateStartPage/TemplateStartPage.tsx(44,13): error TS6133: 'exercises' is declared but its value is never read.
+src/pages/TemplatesPage/TemplatesPage.tsx(14,35): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplatesPage/TemplatesPage.tsx(15,27): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplatesPage/TemplatesPage.tsx(16,37): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplatesPage/TemplatesPage.tsx(19,31): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/TemplatesPage/TemplatesPage.tsx(20,37): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(1,39): error TS6133: 'Placeholder' is declared but its value is never read.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(13,33): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(14,33): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(15,29): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(16,35): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(18,3): error TS1361: 'useEffect' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutDetailPage/WorkoutDetailPage.tsx(111,15): error TS2322: Type '"destructive"' is not assignable to type '"filled" | "bezeled" | "plain" | "gray" | "outline" | "white" | undefined'.
+src/pages/WorkoutPage/WorkoutPage.tsx(1,40): error TS6133: 'Cell' is declared but its value is never read.
+src/pages/WorkoutPage/WorkoutPage.tsx(4,15): error TS6196: 'Workout' is declared but never used.
+src/pages/WorkoutPage/WorkoutPage.tsx(21,3): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type 'WorkoutExercise'.
+src/pages/WorkoutPage/WorkoutPage.tsx(29,27): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(30,35): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(31,29): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(32,37): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(33,33): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(34,31): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(35,29): error TS1361: 'useState' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(37,3): error TS1361: 'useEffect' cannot be used as a value because it was imported using 'import type'.
+src/pages/WorkoutPage/WorkoutPage.tsx(47,34): error TS7006: Parameter 'ex' implicitly has an 'any' type.
+src/services/templateService.ts(2,15): error TS2459: Module '"@/types/api"' declares 'WorkoutTemplate' locally, but it is not exported.
+src/services/userService.ts(6,15): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/services/userService.ts(10,30): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/services/userService.ts(11,22): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/services/userService.ts(12,21): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/services/userService.ts(13,21): error TS2339: Property 'user' does not exist on type 'Computed<InitData | undefined>'.
+src/services/workoutService.ts(2,15): error TS2459: Module '"@/types/api"' declares 'Workout' locally, but it is not exported.
