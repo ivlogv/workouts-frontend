@@ -70,6 +70,7 @@ export async function init(options: {
   if (viewport.mount.isAvailable()) {
     viewport.mount().then(() => {
       viewport.bindCssVars();
+      viewport.expand();
     });
   }
 }
