@@ -1,30 +1,65 @@
 import api from './api';
+import {
+  getLocalWorkouts,
+  getLocalWorkout,
+  saveLocalWorkout,
+  updateLocalWorkout,
+  deleteLocalWorkout,
+} from './localStorageService';
+import { getCurrentUser } from './userService';
 import type { Workout, CreateWorkoutRequest, UpdateWorkoutRequest } from '@/types/api';
 
 export async function getWorkouts(): Promise<Workout[]> {
-  const response = await api.get<{ workouts: Workout[] }>('/workouts');
-  return response.data.workouts;
+  try {
+    const response = await api.get<{ workouts: Workout[] }>('/workouts');
+    return response.data.workouts;
+  } catch {
+    return getLocalWorkouts();
+  }
 }
 
 export async function getWorkout(id: string): Promise<Workout> {
-  const response = await api.get<{ workout: Workout }>(`/workouts/${id}`);
-  return response.data.workout;
+  try {
+    const response = await api.get<{ workout: Workout }>(`/workouts/${id}`);
+    return response.data.workout;
+  } catch {
+    const workout = getLocalWorkout(id);
+    if (!workout) {
+      throw new Error('Workout not found');
+    }
+    return workout;
+  }
 }
 
 export async function createWorkout(data: CreateWorkoutRequest): Promise<Workout> {
-  const payload = {
+  const user = getCurrentUser();
+  const payload: Workout = {
     ...data,
     id: crypto.randomUUID(),
+    userId: user?.telegramId || 'local-user',
   };
-  const response = await api.post<{ workout: Workout }>('/workouts', payload);
-  return response.data.workout;
+  try {
+    const response = await api.post<{ workout: Workout }>('/workouts', payload);
+    return response.data.workout;
+  } catch {
+    saveLocalWorkout(payload);
+    return payload;
+  }
 }
 
 export async function updateWorkout(id: string, data: UpdateWorkoutRequest): Promise<Workout> {
-  const response = await api.put<{ workout: Workout }>(`/workouts/${id}`, data);
-  return response.data.workout;
+  try {
+    const response = await api.put<{ workout: Workout }>(`/workouts/${id}`, data);
+    return response.data.workout;
+  } catch {
+    return updateLocalWorkout(id, data);
+  }
 }
 
 export async function deleteWorkout(id: string): Promise<void> {
-  await api.delete(`/workouts/${id}`);
+  try {
+    await api.delete(`/workouts/${id}`);
+  } catch {
+    deleteLocalWorkout(id);
+  }
 }

@@ -173,13 +173,20 @@ backend/ (separate project, mock for dev)
      - Shows template exercises with target sets/reps/rest ✅
      - "Start Workout" button that creates a new workout from the template ✅
 
-### Phase 3.5: Deployment Test Data Schema 🆕 Added
+### Phase 3.5: Deployment Test Data Schema + Offline Fallback 🆕 Added
 
 16. **Seed mock API for deployment testing**
-     - Populate `mock-api/db.json` with sample `workouts` entries covering multiple weeks, muscle groups, and exercises to demonstrate charts and history filters
-     - Populate `mock-api/db.json` with sample `templates` entries (e.g., "Push Day", "Leg Day") to test template listing and workout creation from template
-     - Ensure sample data uses valid UUIDs and references existing exercise IDs from `src/data/exercises.json`
-     - Add a script or instruction to reset mock data to seed state for repeated deployment validation
+     - Populate `mock-api/db.json` with sample `workouts` entries covering multiple weeks, muscle groups, and exercises to demonstrate charts and history filters ✅
+     - Populate `mock-api/db.json` with sample `templates` entries (e.g., "Push Day", "Leg Day") to test template listing and workout creation from template ✅
+     - Ensure sample data uses valid UUIDs and references existing exercise IDs from `src/data/exercises.json` ✅
+     - Add a script or instruction to reset mock data to seed state for repeated deployment validation ✅
+
+17. **LocalStorage fallback for offline/deployment testing**
+     - Create `src/services/localStorageService.ts` with CRUD operations for workouts and templates using `localStorage` ✅
+     - Modify `src/services/workoutService.ts` to try API first, fall back to `localStorageService` on failure ✅
+     - Modify `src/services/templateService.ts` to try API first, fall back to `localStorageService` on failure ✅
+     - Create `src/utils/seedLocalStorage.ts` to populate `localStorage` with mock data from `mock-api/db.json` when empty ✅
+     - Call `seedLocalStorageIfEmpty()` on app startup in `src/index.tsx` ✅
 
 ### Phase 4: UI/UX Polish 🚧 In Progress
 

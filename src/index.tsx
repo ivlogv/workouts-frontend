@@ -8,6 +8,7 @@ import { retrieveLaunchParams } from '@tma.js/sdk-react';
 import { Root } from '@/components/Root.tsx';
 import { EnvUnsupported } from '@/components/EnvUnsupported.tsx';
 import { init } from '@/init.ts';
+import { seedLocalStorageIfEmpty } from '@/utils/seedLocalStorage.ts';
 
 import './index.css';
 
@@ -21,6 +22,9 @@ try {
   const { tgWebAppPlatform: platform } = launchParams;
   const debug = (launchParams.tgWebAppStartParam || '').includes('debug')
     || import.meta.env.DEV;
+
+  // Seed localStorage with mock data if it's empty.
+  seedLocalStorageIfEmpty();
 
   // Configure all application dependencies.
   await init({
