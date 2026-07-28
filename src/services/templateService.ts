@@ -12,7 +12,11 @@ export async function getTemplate(id: string): Promise<WorkoutTemplate> {
 }
 
 export async function createTemplate(data: CreateTemplateRequest): Promise<WorkoutTemplate> {
-  const response = await api.post<{ template: WorkoutTemplate }>('/templates', data);
+  const payload = {
+    ...data,
+    id: crypto.randomUUID(),
+  };
+  const response = await api.post<{ template: WorkoutTemplate }>('/templates', payload);
   return response.data.template;
 }
 

@@ -1,0 +1,27 @@
+.TemplateSetEditor__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 4px;
+}
+
+.TemplateSetEditor__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--tgui--secondary_text_color, #8e8e93);
+  min-width: 80px;
+  flex: 1;
+}
+
+.TemplateSetEditor__field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.TemplateSetEditor__remove {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}

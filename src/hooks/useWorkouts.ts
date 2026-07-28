@@ -6,6 +6,7 @@ export function useWorkouts(): {
   workouts: Workout[];
   loading: boolean;
   error: string | null;
+  refetch: () => void;
 } {
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,5 +41,21 @@ export function useWorkouts(): {
     };
   }, []);
 
-  return { workouts, loading, error };
+  const refetch = () => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    getWorkouts()
+      .then((data) => {
+        if (!cancelled) setWorkouts(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load workouts');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+  };
+
+  return { workouts, loading, error, refetch };
 }

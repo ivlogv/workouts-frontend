@@ -1,0 +1,20 @@
+.TemplatesPage__create {
+  margin-bottom: 12px;
+}
+
+.TemplatesPage__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.TemplatesPage__name {
+  margin-bottom: 8px;
+}
+
+.TemplatesPage__formActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}

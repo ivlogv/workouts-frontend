@@ -23,6 +23,7 @@ export interface TemplateResponse {
 }
 
 export interface CreateWorkoutRequest {
+  userId?: string;
   date: string;
   duration: number;
   notes: string;

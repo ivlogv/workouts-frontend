@@ -1,0 +1,21 @@
+.WorkoutForm__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--tgui--secondary_text_color, #8e8e93);
+}
+
+.WorkoutForm__field input,
+.WorkoutForm__field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.WorkoutForm__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
