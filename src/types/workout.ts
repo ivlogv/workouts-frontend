@@ -43,6 +43,7 @@ export interface TemplateExercise {
 
 export interface WorkoutTemplate {
   id: string;
+  userId?: string;
   name: string;
   exercises: TemplateExercise[];
 }

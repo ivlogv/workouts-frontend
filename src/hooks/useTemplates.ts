@@ -6,6 +6,7 @@ export function useTemplates(): {
   templates: WorkoutTemplate[];
   loading: boolean;
   error: string | null;
+  refetch: () => void;
 } {
   const [templates, setTemplates] = useState<WorkoutTemplate[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,5 +41,21 @@ export function useTemplates(): {
     };
   }, []);
 
-  return { templates, loading, error };
+  const refetch = () => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    getTemplates()
+      .then((data) => {
+        if (!cancelled) setTemplates(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load templates');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+  };
+
+  return { templates, loading, error, refetch };
 }

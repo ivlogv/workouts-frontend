@@ -12,7 +12,11 @@ export async function getWorkout(id: string): Promise<Workout> {
 }
 
 export async function createWorkout(data: CreateWorkoutRequest): Promise<Workout> {
-  const response = await api.post<{ workout: Workout }>('/workouts', data);
+  const payload = {
+    ...data,
+    id: crypto.randomUUID(),
+  };
+  const response = await api.post<{ workout: Workout }>('/workouts', payload);
   return response.data.workout;
 }
 
