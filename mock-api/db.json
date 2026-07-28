@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "telegramId": "123456789",
+      "firstName": "Test",
+      "lastName": "User",
+      "username": "testuser"
+    }
+  ],
+  "exercises": [
+    { "id": "ex1", "name": "Bench Press", "muscleGroup": "chest", "equipment": "barbell" },
+    { "id": "ex2", "name": "Squat", "muscleGroup": "legs", "equipment": "barbell" },
+    { "id": "ex3", "name": "Deadlift", "muscleGroup": "back", "equipment": "barbell" },
+    { "id": "ex4", "name": "Overhead Press", "muscleGroup": "shoulders", "equipment": "barbell" },
+    { "id": "ex5", "name": "Barbell Row", "muscleGroup": "back", "equipment": "barbell" },
+    { "id": "ex6", "name": "Pull-Up", "muscleGroup": "back", "equipment": "bodyweight" },
+    { "id": "ex7", "name": "Push-Up", "muscleGroup": "chest", "equipment": "bodyweight" },
+    { "id": "ex8", "name": "Plank", "muscleGroup": "core", "equipment": "bodyweight" },
+    { "id": "ex9", "name": "Dumbbell Curl", "muscleGroup": "arms", "equipment": "dumbbell" },
+    { "id": "ex10", "name": "Tricep Dip", "muscleGroup": "arms", "equipment": "bodyweight" },
+    { "id": "ex11", "name": "Lunges", "muscleGroup": "legs", "equipment": "bodyweight" },
+    { "id": "ex12", "name": "Leg Press", "muscleGroup": "legs", "equipment": "machine" },
+    { "id": "ex13", "name": "Lat Pulldown", "muscleGroup": "back", "equipment": "machine" },
+    { "id": "ex14", "name": "Cable Fly", "muscleGroup": "chest", "equipment": "cable" },
+    { "id": "ex15", "name": "Russian Twist", "muscleGroup": "core", "equipment": "bodyweight" },
+    { "id": "ex16", "name": "Dumbbell Shoulder Press", "muscleGroup": "shoulders", "equipment": "dumbbell" },
+    { "id": "ex17", "name": "Hammer Curl", "muscleGroup": "arms", "equipment": "dumbbell" },
+    { "id": "ex18", "name": "Leg Curl", "muscleGroup": "legs", "equipment": "machine" },
+    { "id": "ex19", "name": "Chest Dip", "muscleGroup": "chest", "equipment": "bodyweight" },
+    { "id": "ex20", "name": "Face Pull", "muscleGroup": "shoulders", "equipment": "cable" }
+  ],
+  "workouts": [],
+  "templates": []
+}
