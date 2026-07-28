@@ -1,4 +1,4 @@
-import { Button, List, Section, Cell } from '@telegram-apps/telegram-ui';
+import { Button, Section, Cell } from '@telegram-apps/telegram-ui';
 import type { FC } from 'react';
 import type { WorkoutExercise, Set, Exercise } from '@/types/workout';
 import { SetEditor } from '@/components/workout/SetEditor.tsx';

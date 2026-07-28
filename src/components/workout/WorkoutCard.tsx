@@ -1,4 +1,4 @@
-import { Button, Cell, List, Section } from '@telegram-apps/telegram-ui';
+import { Cell } from '@telegram-apps/telegram-ui';
 import type { FC, ReactNode } from 'react';
 import './WorkoutCard.css';
 

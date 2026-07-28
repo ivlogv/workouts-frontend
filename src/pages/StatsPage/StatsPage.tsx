@@ -54,7 +54,7 @@ export const StatsPage: FC = () => {
   const personalRecords = getPersonalRecords(workouts, exercises);
 
   return (
-    <Page back={false}>
+    <Page back={true}>
       <List>
         <Section header="Частота тренировок">
           <div className="StatsPage__chart">

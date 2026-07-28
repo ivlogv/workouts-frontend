@@ -29,6 +29,139 @@
     { "id": "ex19", "name": "Chest Dip", "muscleGroup": "chest", "equipment": "bodyweight" },
     { "id": "ex20", "name": "Face Pull", "muscleGroup": "shoulders", "equipment": "cable" }
   ],
-  "workouts": [],
-  "templates": []
+  "workouts": [
+    {
+      "id": "w1",
+      "userId": "123456789",
+      "date": "2026-07-28T18:30:00.000Z",
+      "duration": 60,
+      "notes": "Хорошая тренировка, увеличил вес на жиме",
+      "exercises": [
+        {
+          "exerciseId": "ex1",
+          "sets": [
+            { "id": "s1", "reps": 10, "weight": 60, "restTime": 90 },
+            { "id": "s2", "reps": 8, "weight": 70, "restTime": 90 },
+            { "id": "s3", "reps": 6, "weight": 75, "restTime": 120 }
+          ]
+        },
+        {
+          "exerciseId": "ex5",
+          "sets": [
+            { "id": "s4", "reps": 10, "weight": 50, "restTime": 90 },
+            { "id": "s5", "reps": 8, "weight": 55, "restTime": 90 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "userId": "123456789",
+      "date": "2026-07-26T08:00:00.000Z",
+      "duration": 45,
+      "notes": "Короткая утренняя тренировка",
+      "exercises": [
+        {
+          "exerciseId": "ex2",
+          "sets": [
+            { "id": "s6", "reps": 10, "weight": 80, "restTime": 120 },
+            { "id": "s7", "reps": 8, "weight": 90, "restTime": 120 },
+            { "id": "s8", "reps": 6, "weight": 100, "restTime": 150 }
+          ]
+        },
+        {
+          "exerciseId": "ex11",
+          "sets": [
+            { "id": "s9", "reps": 12, "weight": 20, "restTime": 60 },
+            { "id": "s10", "reps": 10, "weight": 22, "restTime": 60 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "userId": "123456789",
+      "date": "2026-07-21T18:00:00.000Z",
+      "duration": 75,
+      "notes": "Полная тренировка верхней части тела",
+      "exercises": [
+        {
+          "exerciseId": "ex4",
+          "sets": [
+            { "id": "s11", "reps": 10, "weight": 40, "restTime": 90 },
+            { "id": "s12", "reps": 8, "weight": 45, "restTime": 90 },
+            { "id": "s13", "reps": 6, "weight": 50, "restTime": 120 }
+          ]
+        },
+        {
+          "exerciseId": "ex6",
+          "sets": [
+            { "id": "s14", "reps": 12, "weight": 0, "restTime": 90 },
+            { "id": "s15", "reps": 10, "weight": 0, "restTime": 90 },
+            { "id": "s16", "reps": 8, "weight": 0, "restTime": 120 }
+          ]
+        },
+        {
+          "exerciseId": "ex14",
+          "sets": [
+            { "id": "s17", "reps": 15, "weight": 15, "restTime": 60 },
+            { "id": "s18", "reps": 12, "weight": 18, "restTime": 60 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "userId": "123456789",
+      "date": "2026-07-14T07:30:00.000Z",
+      "duration": 50,
+      "notes": "Ноги и пресс",
+      "exercises": [
+        {
+          "exerciseId": "ex2",
+          "sets": [
+            { "id": "s19", "reps": 10, "weight": 70, "restTime": 120 },
+            { "id": "s20", "reps": 8, "weight": 80, "restTime": 120 }
+          ]
+        },
+        {
+          "exerciseId": "ex8",
+          "sets": [
+            { "id": "s21", "reps": 60, "weight": 0, "duration": 60, "restTime": 0 }
+          ]
+        },
+        {
+          "exerciseId": "ex15",
+          "sets": [
+            { "id": "s22", "reps": 20, "weight": 0, "restTime": 45 },
+            { "id": "s23", "reps": 18, "weight": 0, "restTime": 45 }
+          ]
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "t1",
+      "userId": "123456789",
+      "name": "Push Day",
+      "exercises": [
+        { "exerciseId": "ex1", "sets": 4, "reps": 8, "restTime": 120 },
+        { "exerciseId": "ex4", "sets": 3, "reps": 10, "restTime": 90 },
+        { "exerciseId": "ex14", "sets": 3, "reps": 15, "restTime": 60 },
+        { "exerciseId": "ex10", "sets": 3, "reps": 12, "restTime": 60 }
+      ]
+    },
+    {
+      "id": "t2",
+      "userId": "123456789",
+      "name": "Leg Day",
+      "exercises": [
+        { "exerciseId": "ex2", "sets": 4, "reps": 8, "restTime": 120 },
+        { "exerciseId": "ex11", "sets": 3, "reps": 12, "restTime": 60 },
+        { "exerciseId": "ex12", "sets": 3, "reps": 12, "restTime": 60 },
+        { "exerciseId": "ex8", "sets": 3, "reps": 60, "restTime": 0 }
+      ]
+    }
+  ]
 }

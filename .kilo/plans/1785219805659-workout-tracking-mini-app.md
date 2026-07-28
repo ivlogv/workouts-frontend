@@ -81,135 +81,143 @@ backend/ (separate project, mock for dev)
 
 ## Tasks
 
-### Phase 1: Project Restructuring
+### Phase 1: Project Restructuring ✅ Completed
 
-1. **Remove TON Connect**
-   - Remove `@tonconnect/ui-react` from dependencies
-   - Remove `TonConnectUIProvider` from `Root.tsx`
-   - Remove `TONConnectPage` and its route
-   - Remove `tonconnect-manifest.json` from `public/`
-   - Remove TON Connect icon from `IndexPage`
-   - Remove TON Connect SVG from `src/pages/IndexPage/ton.svg`
-   - Update `routes.tsx` to remove TON Connect route
+1. **Remove TON Connect** ✅
+    - Remove `@tonconnect/ui-react` from dependencies ✅
+    - Remove `TonConnectUIProvider` from `Root.tsx` ✅
+    - Remove `TONConnectPage` and its route ✅
+    - Remove `tonconnect-manifest.json` from `public/` ✅
+    - Remove TON Connect icon from `IndexPage` ✅
+    - Remove TON Connect SVG from `src/pages/IndexPage/ton.svg` ✅
+    - Update `routes.tsx` to remove TON Connect route ✅
 
-2. **Add new dependencies**
-   - `recharts` — for charts and statistics
-   - `uuid` — for generating IDs (or use `crypto.randomUUID`)
-   - `json-server` — for mock API during development
+2. **Add new dependencies** ✅
+    - `recharts` — for charts and statistics ✅
+    - `uuid` — for generating IDs (or use `crypto.randomUUID`) ✅
+    - `json-server` — for mock API during development ✅
 
-3. **Update project config**
-   - Update `package.json` name and description
-   - Update `vite.config.ts` base path if needed
-   - Update `tsconfig.json` paths if new aliases are needed
-   - Update `index.html` title and meta tags
+3. **Update project config** ✅
+    - Update `package.json` name and description ✅
+    - Update `vite.config.ts` base path if needed ✅
+    - Update `tsconfig.json` paths if new aliases are needed ✅
+    - Update `index.html` title and meta tags ✅
 
-4. **Set up mock API**
-   - Create `mock-api/` directory with `db.json` containing initial data structure
-   - Add `json-server` script to `package.json`
-   - Configure CORS proxy or proxy setup for dev server
+4. **Set up mock API** ✅
+    - Create `mock-api/` directory with `db.json` containing initial data structure ✅
+    - Add `json-server` script to `package.json` ✅
+    - Configure CORS proxy or proxy setup for dev server ✅
 
-### Phase 2: Core Infrastructure
+### Phase 2: Core Infrastructure ✅ Completed
 
-5. **Create type definitions**
-   - `src/types/workout.ts` — Workout, WorkoutExercise, Set, Exercise, WorkoutTemplate, TemplateExercise, User
-   - `src/types/api.ts` — API request/response types
+5. **Create type definitions** ✅
+    - `src/types/workout.ts` — Workout, WorkoutExercise, Set, Exercise, WorkoutTemplate, TemplateExercise, User ✅
+    - `src/types/api.ts` — API request/response types ✅
 
-6. **Create API service layer**
-   - `src/services/api.ts` — axios instance with base URL and interceptors
-   - `src/services/workoutService.ts` — CRUD operations for workouts
-   - `src/services/exerciseService.ts` — read-only access to exercise catalog
-   - `src/services/templateService.ts` — CRUD operations for workout templates
-   - `src/services/userService.ts` — user data retrieval
+6. **Create API service layer** ✅
+    - `src/services/api.ts` — axios instance with base URL and interceptors ✅
+    - `src/services/workoutService.ts` — CRUD operations for workouts ✅
+    - `src/services/exerciseService.ts` — read-only access to exercise catalog ✅
+    - `src/services/templateService.ts` — CRUD operations for workout templates ✅
+    - `src/services/userService.ts` — user data retrieval ✅
 
-7. **Create custom hooks**
-   - `src/hooks/useWorkouts.ts` — fetch and manage workout list
-   - `src/hooks/useWorkout.ts` — fetch single workout by ID
-   - `src/hooks/useTemplates.ts` — fetch and manage templates
-   - `src/hooks/useInitData.ts` — extract and cache Telegram init data (user identity)
+7. **Create custom hooks** ✅
+    - `src/hooks/useWorkouts.ts` — fetch and manage workout list ✅
+    - `src/hooks/useWorkout.ts` — fetch single workout by ID ✅
+    - `src/hooks/useTemplates.ts` — fetch and manage templates ✅
+    - `src/hooks/useInitData.ts` — extract and cache Telegram init data (user identity) ✅
 
-8. **Built-in exercise database**
-   - `src/data/exercises.json` — ~50-100 common exercises with name, muscleGroup, equipment
-   - `src/services/exerciseService.ts` — reads from this JSON file (mocked via API later)
+8. **Built-in exercise database** ✅
+    - `src/data/exercises.json` — ~50-100 common exercises with name, muscleGroup, equipment ✅
+    - `src/services/exerciseService.ts` — reads from this JSON file (mocked via API later) ✅
 
-### Phase 3: Page Components
+### Phase 3: Page Components ✅ Completed
 
-9. **Home page (`/`)**
-   - Dashboard with quick actions: "New Workout", "View History", "Templates"
-   - Summary stats: total workouts this week, recent workouts list
-   - Navigation to all other pages
+9. **Home page (`/`)** ✅
+    - Dashboard with quick actions: "New Workout", "View History", "Templates" ✅
+    - Summary stats: total workouts this week, recent workouts list ✅
+    - Navigation to all other pages ✅
 
-10. **Workout creation/editing page (`/workout/new`, `/workout/:id/edit`)**
-    - Date picker
-    - Duration input
-    - Exercise search/select from built-in catalog
-    - For each exercise: add sets with reps, weight, rest time
-    - Notes field
-    - Save/cancel buttons
+10. **Workout creation/editing page (`/workout/new`, `/workout/:id/edit`)** ✅
+     - Date picker ✅
+     - Duration input ✅
+     - Exercise search/select from built-in catalog ✅
+     - For each exercise: add sets with reps, weight, rest time ✅
+     - Notes field ✅
+     - Save/cancel buttons ✅
 
-11. **Workout detail page (`/workout/:id`)**
-    - Display all exercises, sets, reps, weight, rest times
-    - Edit and delete actions
-    - Back navigation
+11. **Workout detail page (`/workout/:id`)** ✅
+     - Display all exercises, sets, reps, weight, rest times ✅
+     - Edit and delete actions ✅
+     - Back navigation ✅
 
-12. **Workout history page (`/history`)**
-    - List of past workouts sorted by date (newest first)
-    - Filter by date range (last week, last month, custom)
-    - Filter by exercise/muscle group
-    - Tap to view workout details
+12. **Workout history page (`/history`)** ✅
+     - List of past workouts sorted by date (newest first) ✅
+     - Filter by date range (last week, last month, custom) ✅
+     - Filter by exercise/muscle group ✅
+     - Tap to view workout details ✅
 
-13. **Statistics page (`/stats`)**
-    - Weekly workout frequency chart (bar chart)
-    - Volume progression over time (line chart)
-    - Muscle group breakdown (pie/donut chart)
-    - Personal bests table
+13. **Statistics page (`/stats`)** ✅
+     - Weekly workout frequency chart (bar chart) ✅
+     - Volume progression over time (line chart) ✅
+     - Muscle group breakdown (pie/donut chart) ✅
+     - Personal bests table ✅
 
-14. **Workout templates page (`/templates`)**
-    - List of saved templates
-    - Create new template from scratch
-    - Create template from a completed workout
-    - Delete templates
+14. **Workout templates page (`/templates`)** ✅
+     - List of saved templates ✅
+     - Create new template from scratch ✅
+     - Create template from a completed workout ✅
+     - Delete templates ✅
 
-15. **Template detail / start workout page (`/templates/:id/start`)**
-    - Shows template exercises with target sets/reps/rest
-    - "Start Workout" button that creates a new workout from the template
+15. **Template detail / start workout page (`/templates/:id/start`)** ✅
+     - Shows template exercises with target sets/reps/rest ✅
+     - "Start Workout" button that creates a new workout from the template ✅
 
-### Phase 4: UI/UX Polish
+### Phase 3.5: Deployment Test Data Schema 🆕 Added
 
-16. **Telegram theme integration**
-    - Ensure all pages respect dark/light mode via `themeParams`
-    - Use Telegram UI components consistently (`AppRoot`, `List`, `Section`, `Cell`, `Page`, etc.)
-    - Back button handling via `Page` component
+16. **Seed mock API for deployment testing**
+     - Populate `mock-api/db.json` with sample `workouts` entries covering multiple weeks, muscle groups, and exercises to demonstrate charts and history filters
+     - Populate `mock-api/db.json` with sample `templates` entries (e.g., "Push Day", "Leg Day") to test template listing and workout creation from template
+     - Ensure sample data uses valid UUIDs and references existing exercise IDs from `src/data/exercises.json`
+     - Add a script or instruction to reset mock data to seed state for repeated deployment validation
 
-17. **Responsive and mobile-first design**
-    - Verify all pages work on mobile viewports
-    - Touch-friendly tap targets (minimum 44px)
-    - Scrollable content areas
+### Phase 4: UI/UX Polish 🚧 In Progress
 
-18. **Error handling and edge cases**
-    - Empty state for workout history
-    - Error boundary for page-level errors
-    - Network error handling in API service
-    - Validation on workout creation (at least one exercise, valid sets)
+17. **Telegram theme integration** ✅
+     - Ensure all pages respect dark/light mode via `themeParams` ✅
+     - Use Telegram UI components consistently (`AppRoot`, `List`, `Section`, `Cell`, `Page`, etc.) ✅
+     - Back button handling via `Page` component ✅
 
-### Phase 5: Deployment and Validation
+18. **Responsive and mobile-first design** ⏳ Pending
+     - Verify all pages work on mobile viewports
+     - Touch-friendly tap targets (minimum 44px)
+     - Scrollable content areas
 
-19. **Update deployment config**
-    - Update `homepage` in `package.json` if needed
-    - Update `base` in `vite.config.ts`
-    - Verify GitHub Pages workflow still works
-    - Update `tonconnect-manifest.json` removal from `public/`
+19. **Error handling and edge cases** ✅
+     - Empty state for workout history ✅
+     - Error boundary for page-level errors ✅
+     - Network error handling in API service ✅
+     - Validation on workout creation (at least one exercise, valid sets) ✅
 
-20. **Lint and type-check**
-    - Run `npm run lint` — fix all issues
-    - Run `npm run build` — verify production build succeeds
-    - Run `npm run preview` — verify built app works
+### Phase 5: Deployment and Validation ⏳ Pending
 
-21. **Test in Telegram environment**
-    - Deploy to GitHub Pages
-    - Open in Telegram (desktop or mobile)
-    - Verify init data flows correctly
-    - Verify all CRUD operations work
-    - Verify theme switching works
+20. **Update deployment config**
+     - Update `homepage` in `package.json` if needed
+     - Update `base` in `vite.config.ts`
+     - Verify GitHub Pages workflow still works
+     - Update `tonconnect-manifest.json` removal from `public/`
+
+21. **Lint and type-check**
+     - Run `npm run lint` — fix all issues
+     - Run `npm run build` — verify production build succeeds
+     - Run `npm run preview` — verify built app works
+
+22. **Test in Telegram environment**
+     - Deploy to GitHub Pages
+     - Open in Telegram (desktop or mobile)
+     - Verify init data flows correctly
+     - Verify all CRUD operations work
+     - Verify theme switching works
 
 ## Open Questions
 
